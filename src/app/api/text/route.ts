@@ -168,7 +168,7 @@ Output: {"pay": 12, "pickups": 2, "miles": 5, "restaurants": []}`;
 
 export async function POST(request: Request) {
   try {
-    const { text, userId, appName } = await request.json();
+    const { text, userId, appName, date } = await request.json();
 
     if (!text) {
       return Response.json({ error: 'No text provided' }, { status: 400, headers: corsHeaders });
@@ -243,6 +243,7 @@ export async function POST(request: Request) {
             miles: parsed.miles ?? 0,
             pickups: parsed.pickups ?? 1,
             restaurants: parsed.restaurants ?? [],
+            ...(date && { date }),
           }),
         });
       } catch (error) {
