@@ -244,6 +244,7 @@ export async function POST(request: Request) {
             pickups: parsed.pickups ?? 1,
             restaurants: parsed.restaurants ?? [],
             ...(date && { date }),
+            ocrText: text,
           }),
         });
       } catch (error) {
